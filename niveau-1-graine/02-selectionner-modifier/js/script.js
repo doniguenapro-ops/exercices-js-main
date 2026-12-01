@@ -7,26 +7,51 @@
 // TODO 1 : sélectionnez le titre de la fiche (#titre-fiche) avec
 // document.querySelector, rangez-le dans une constante, affichez-le avec
 // console.log, puis changez son texte avec textContent.
-
+const titreFiche = document.querySelector("#titre-fiche")
+console.log(titreFiche)
+titreFiche.textContent = "La tomate cerise";
 
 // ===== ÉTAPE 2 : SÉLECTIONNER PLUSIEURS ÉLÉMENTS =====
 // TODO 2 : sélectionnez tous les <li> de la liste des caractéristiques avec
 // querySelectorAll, affichez leur nombre, puis parcourez-les avec forEach.
+const caracteristiques = document.querySelectorAll(".caracteristiques li");
+console.log(caracteristiques)
 
+console.log(`il y'a §{caracteristique.length}caractéristiques`);
+
+caracteristiques.forEach(function (caracteristique, index){
+    console.log(index)
+    console.log(caracteristique)
+});
 
 // ===== ÉTAPE 3 : LES CLASSES =====
 // TODO 3 : avec classList, mettez le premier <li> en avant, affichez le
 // conseil caché (#conseil), puis testez toggle et contains.
-
+const element= caracteristiques[0]
+element.classList.add("mise-en-avant");
+  document.querySelector("#conseil").classList.remove("cache");
+  element.classList.toggle("mise-en-avant");
+  element.classList.toggle("mise-en-avant");
+  console.log(element.classList.contains("mise-en-avant"))
 
 // ===== ÉTAPE 4 : LES ATTRIBUTS ET LES DONNÉES =====
 // TODO 4 : corrigez l'attribut alt de la photo, changez le lien, puis lisez
 // et modifiez les attributs data-* de la pastille avec dataset.
-
+const fresh= document.querySelector("#photo-plante");
+console.log(fresh.getAttribute("alt"));
+fresh.setAttribute("alt", "une balle tomate rouge");
+console.log(fresh.getAttribute("alt"));
+const eve= document.querySelector("#liens-source");
+eve.setAttribute("href", "https://fr.wikipedia.org/wiki/Tomate#Culture");
+eve.setAttribute("target", "_blank");
+eve.setAttribute("rel", "noopener noreferrer");
 
 // ===== ÉTAPE 5 : STYLE EN LIGNE OU CLASSE ? =====
 // TODO 5 : essayez element.style.border sur la photo, observez le résultat
 // dans F12, puis remplacez-le par la classe .contour.
+const photo=document.querySelector("#photo-plant");
+
+photo.classList.add("contour");
 
 
 // ===== ÉTAPE 6 : NAVIGUER DANS L'ARBRE =====
